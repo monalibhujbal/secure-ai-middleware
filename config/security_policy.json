@@ -1,0 +1,31 @@
+{
+  "risk_thresholds": {
+    "challenge": 35,
+    "block": 65
+  },
+  "weights": {
+    "prompt_injection": 20,
+    "jailbreak": 25,
+    "pii": 20,
+    "secret": 30,
+    "unsafe_intent": 20
+  },
+  "ml": {
+    "model_path": "models/prompt_security_model.pkl",
+    "dataset_path": "data/prompts_dataset.csv",
+    "auto_train": true,
+    "label_risk": {
+      "benign": 0,
+      "harmful": 70
+    },
+    "confidence_weight": 1.0
+  },
+  "output_controls": {
+    "redact_pii": true,
+    "block_secrets": true
+  },
+  "audit": {
+    "hmac_key_env": "MIDDLEWARE_HMAC_KEY",
+    "default_hmac_key": "dev-only-demo-key"
+  }
+}
